@@ -47,3 +47,26 @@ HTTP/1.1 200 OK
     ]
 }
 ```
+- **Case:** Not authenticated
+```
+HTTP/1.1 401 Unauthorized
+```
+```json
+{
+    "error":true,
+    "type":"UnautorizedAccess",
+    "details":"You do not have autorization to access this user.",
+    "data": {},
+}
+```
+- **Case:** Given lesson does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "error":true,
+    "type":"UserNotFound",
+    "details":"User not found",
+    "data": {},
+}
