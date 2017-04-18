@@ -1,0 +1,49 @@
+# API Endpoints
+
+## Users Group
+
+### `GET /api/users/{user_id}`
+Returns a JSON object containing information for the user requested.
+
+**Parameters:**
+- user_id
+
+**Response:**
+- **Case:** Good Input
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "userId": 3,
+    "userName": "John Smith",
+    "userEmail": "john@smith.com",
+    "created":"yyyy-mm-dd hh-mm-ss",
+    "lentSum": 500.00,
+    "borrowedSum": 600.00,
+    "loans": [
+        {
+            "id":12,
+            "to_user":3,
+            "from_user":54321,
+            "amount_cents":12345,
+            "category_id":1,
+            "payments":[],
+            "posted_date":"yyyy-mm-dd hh-mm-ss",
+            "accepted_date":"yyyy-mm-dd hh-mm-ss",
+            "resolved_date":"yyyy-mm-dd hh-mm-ss"
+        },
+        {
+            "id":13,
+            "to_user":12345,
+            "from_user":3,
+            "amount_cents":12345,
+            "category_id":1,
+            "payments":[],
+            "posted_date":"yyyy-mm-dd hh-mm-ss",
+            "accepted_date":"yyyy-mm-dd hh-mm-ss",
+            "resolved_date":"yyyy-mm-dd hh-mm-ss"
+        }
+    ]
+}
+```
