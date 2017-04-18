@@ -70,3 +70,17 @@ HTTP/1.1 404 Not Found
     "details":"User not found",
     "data": {},
 }
+```
+
+### `PUT /api/users/{user_id}`
+Updates the user with user_id with new password.
+
+**Request:**
+- `Content-Type: application/json`
+
+```json
+{
+    "userId": 5,
+    "oldPassword": "secure-password",
+    "newPassword": "way-b3tt3r-p@ssw0rd-kingpin"
+}
