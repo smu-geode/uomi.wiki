@@ -181,4 +181,68 @@ HTTP/1.1 409 Conflict
 }
 ```
 
+## Loans for a User
 
+### `GET /api/users/{user_id}/loans`
+**Parameters:** 
+- user_id
+
+**Response**
+- **Case:** Good input - Loans for a user returned
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    lentSum: 500.00,
+    borrowedSum: 600.00,
+    loans: [
+        {
+            "id":12,
+            "to_user":3,
+            "from_user":12345,
+            "amount_cents":12345,
+            "category_id":1,
+            "payments":[],
+            "posted_date":"yyyy-mm-dd hh-mm-ss",
+            "accepted_date":"yyyy-mm-dd hh-mm-ss",
+            "resolved_date":"yyyy-mm-dd hh-mm-ss"
+        },
+        {
+             "id":13,
+             "to_user":12345,
+             "from_user":3,
+             "amount_cents":12345,
+             "category_id":1,
+             "payments":[],
+             "posted_date":"yyyy-mm-dd hh-mm-ss",
+             "accepted_date":"yyyy-mm-dd hh-mm-ss",
+             "resolved_date":"yyyy-mm-dd hh-mm-ss"
+        }
+    ]
+}
+```
+- **Case:** Unauthorized Access
+```
+HTTP/1.1 401 Unauthorized
+```
+```json
+{
+    "error":true,
+    "type":"UnautorizedAccess",
+    "details":"You do not have autorization to access this user.",
+    "data": {},
+}
+```
+- **Case:** User not Found
+```
+HTTP/1.1 404 Not found
+```
+```json
+{
+    "error":true,
+    "type":"UserNotFound",
+    "details":"User not found",
+    "data": {},
+}
+```
