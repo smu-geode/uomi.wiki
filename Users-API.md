@@ -123,7 +123,7 @@ HTTP/1.1 404 Not Found
 }
 ```
 
-### `POST /api/users/`
+### `POST /api/users`
 Create a user on the backend
 
 **Request:**
