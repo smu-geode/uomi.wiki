@@ -9,7 +9,7 @@ Returns a JSON object containing information for the user requested.
 - user_id
 
 **Response:**
-- **Case:** Good Input
+- **Case:** Good Input - User returned
 ```
 HTTP/1.1 200 OK
 ```
@@ -47,7 +47,7 @@ HTTP/1.1 200 OK
     ]
 }
 ```
-- **Case:** Not authenticated
+- **Case:** Unauthorized Access
 ```
 HTTP/1.1 401 Unauthorized
 ```
@@ -87,9 +87,9 @@ Updates the user with user_id with new password.
 ```
 
 **Response:**
-- **Case:** Good Input
+- **Case:** Good input - User updated
 ```
-HTTP/1.1 201
+HTTP/1.1 201 Created
 ```
 ```json
 {
@@ -100,7 +100,7 @@ HTTP/1.1 201
 ```
 - **Case:** Unauthorized Access
 ```
-HTTP/1.1 400 Unauthorized
+HTTP/1.1 400 Bad Request
 ```
 ```json
 {
@@ -136,9 +136,9 @@ Create a user on the backend
 ```
 
 **Response:**
-- **Case:** Good Input
+- **Case:** Good Input - User created
 ```
-HTTP/1.1 201 OK
+HTTP/1.1 201 Created
 ```
 ```json
 {
@@ -158,7 +158,7 @@ HTTP/1.1 201 OK
 ```
 - **Case:** Unauthorized Access
 ```
-HTTP/1.1 400 Unauthorized
+HTTP/1.1 400 Bad Request
 ```
 ```json
 {
@@ -168,9 +168,9 @@ HTTP/1.1 400 Unauthorized
     "data": {},
 }
 ```
-- **Case:** Duplicate
+- **Case:** Duplicate user
 ```
-HTTP/1.1 400 Conflict
+HTTP/1.1 409 Conflict
 ```
 ```json
 {
