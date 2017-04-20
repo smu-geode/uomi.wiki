@@ -250,7 +250,7 @@ HTTP/1.1 404 Not Found
 
 ## Settings for a User
 ### `/api/users/{user_id}/settings`
-Get settings for a specific user
+Returns settings for a specific user
 
 **Parameters:**
 - user_id
@@ -283,6 +283,55 @@ HTTP/1.1 401 Unauthorized
 ```
 **Response:**
 - **Case:** User does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "error":true,
+    "type":"UserNotFound",
+    "details":"User not found",
+    "data": {},
+}
+```
+
+### `PUT /api/users/{user_id}/settings`
+Updates settings for a specific user
+
+**Request:**
+- `Content-Type: application/json`
+
+**Response:**
+- **Case:** Good Input - Settings updated
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "error":false,
+    "details":"User settings changed",
+    "data":
+    {
+        "allNotifications": true,
+        "borrowingRequests": false,
+        "payBackReminders": true,
+        "allowEmailUseBySearch": false
+    }
+}
+```
+- **Case:** Not authenticated 
+```
+HTTP/1.1 401 Unauthorized
+```
+```json
+{
+    "error":true,
+    "type":"UnautorizedAccess",
+    "details":"You do not have autorization to access this user.",
+    "data": {},
+}
+```
+- **Case:** User not found 
 ```
 HTTP/1.1 404 Not Found
 ```
