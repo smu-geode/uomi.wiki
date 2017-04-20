@@ -194,9 +194,9 @@ HTTP/1.1 200 OK
 ```
 ```json
 {
-    lentSum: 500.00,
-    borrowedSum: 600.00,
-    loans: [
+    "lentSum": 50000,
+    "borrowedSum: 60000,
+    "loans": [
         {
             "id":12,
             "to_user":3,
