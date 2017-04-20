@@ -47,7 +47,7 @@ HTTP/1.1 200 OK
     ]
 }
 ```
-- **Case:** Unauthorized Access
+- **Case:** Not authenticated
 ```
 HTTP/1.1 401 Unauthorized
 ```
@@ -184,18 +184,19 @@ HTTP/1.1 409 Conflict
 ## Loans for a User
 
 ### `GET /api/users/{user_id}/loans`
+Get all loans for a specific user
 **Parameters:** 
 - user_id
 
 **Response**
-- **Case:** Good input - Loans for a user returned
+- **Case:** Good input - Loans returned
 ```
 HTTP/1.1 200 OK
 ```
 ```json
 {
     "lentSum": 50000,
-    "borrowedSum: 60000,
+    "borrowedSum": 60000,
     "loans": [
         {
             "id":12,
@@ -222,7 +223,7 @@ HTTP/1.1 200 OK
     ]
 }
 ```
-- **Case:** Unauthorized Access
+- **Case:** Not authenticated
 ```
 HTTP/1.1 401 Unauthorized
 ```
@@ -236,7 +237,54 @@ HTTP/1.1 401 Unauthorized
 ```
 - **Case:** User not Found
 ```
-HTTP/1.1 404 Not found
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "error":true,
+    "type":"UserNotFound",
+    "details":"User not found",
+    "data": {},
+}
+```
+
+## Settings for a User
+### `/api/users/{user_id}/settings`
+Get settings for a specific user
+
+**Parameters:**
+- user_id
+
+**Response:**
+- **Case:** Good Input - Settings returned
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "allNotifications": true,
+    "borrowingRequests": true,
+    "payBackReminders": true,
+    "viewEmail": true
+}
+```
+**Response:**
+- **Case:** Not authenticated
+```
+HTTP/1.1 401 Unauthorized
+```
+```json
+{
+    "error":true,
+    "type":"UnautorizedAccess",
+    "details":"You do not have autorization to access this user.",
+    "data": {},
+}
+```
+**Response:**
+- **Case:** User does not exist
+```
+HTTP/1.1 404 Not Found
 ```
 ```json
 {
