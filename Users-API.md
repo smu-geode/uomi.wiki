@@ -89,7 +89,7 @@ Updates the user with user_id with new password.
 **Response:**
 - **Case:** Good input - User updated
 ```
-HTTP/1.1 201 Created
+HTTP/1.1 200 OK
 ```
 ```json
 {
