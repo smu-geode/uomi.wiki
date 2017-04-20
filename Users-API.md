@@ -59,7 +59,7 @@ HTTP/1.1 401 Unauthorized
     "data": {},
 }
 ```
-- **Case:** Given lesson does not exist
+- **Case:** User does not exist
 ```
 HTTP/1.1 404 Not Found
 ```
@@ -84,3 +84,62 @@ Updates the user with user_id with new password.
     "oldPassword": "secure-password",
     "newPassword": "way-b3tt3r-p@ssw0rd-kingpin"
 }
+```
+
+**Response:**
+- **Case:** Good Input
+```
+HTTP/1.1 201
+```
+```json
+{
+    "error":false,
+    "details":"User updated",
+    "data": {},
+}
+```
+- **Case:** Unauthorized Access
+```
+HTTP/1.1 400 Unauthorized
+```
+```json
+{
+    "error":true,
+    "type":"UnautorizedAccess",
+    "details":"You do not have autorization to access this user.",
+    "data": {},
+}
+```
+- **Case:** User not found
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "error":true,
+    "type":"UserNotFound",
+    "details":"User not found",
+    "data": {},
+}
+```
+
+### `POST /api/users/`
+Create a user on the backend
+
+**Request:**
+- `Content-Type: application/json`
+
+**Response:**
+- **Case:** Good Input
+```
+HTTP/1.1 200 OK
+```
+```json
+
+```json
+{
+    "userId": 5,
+    "oldPassword": "secure-password",
+    "newPassword": "way-b3tt3r-p@ssw0rd-kingpin"
+}
+```
