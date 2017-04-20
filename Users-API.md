@@ -128,18 +128,57 @@ Create a user on the backend
 
 **Request:**
 - `Content-Type: application/json`
+```json
+{
+    "email": "newuser@email.com",
+    "password": "new-password-3330"
+}
+```
 
 **Response:**
 - **Case:** Good Input
 ```
-HTTP/1.1 200 OK
+HTTP/1.1 201 OK
 ```
-```json
-
 ```json
 {
-    "userId": 5,
-    "oldPassword": "secure-password",
-    "newPassword": "way-b3tt3r-p@ssw0rd-kingpin"
+    "error":false,
+    "details":"User created",
+    "data":
+    {
+        "userId": 3,
+        "userName": "John Smith",
+        "userEmail": "john@smith.com",
+        "created":"yyyy-mm-dd hh-mm-ss",
+        "lentSum": 0,
+        "borrowedSum": 0,
+        "session":"1aca8c9b34cb0c934d91c8e3e51bfb9f3d8450d1c9c83b4f"
+    }
 }
 ```
+- **Case:** Unauthorized Access
+```
+HTTP/1.1 400 Unauthorized
+```
+```json
+{
+    "error":true,
+    "type":"UnautorizedAccess",
+    "details":"You do not have autorization to access this user.",
+    "data": {},
+}
+```
+- **Case:** Duplicate
+```
+HTTP/1.1 400 Conflict
+```
+```json
+{
+    "error":true,
+    "type":"DuplicateEmail",
+    "details":"Email in use",
+    "data": {},
+}
+```
+
+
