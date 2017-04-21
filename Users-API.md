@@ -15,36 +15,16 @@ HTTP/1.1 200 OK
 ```
 ```json
 {
-    "userId": 3,
-    "userName": "John Smith",
-    "userEmail": "john@smith.com",
-    "created":"yyyy-mm-dd hh-mm-ss",
-    "lentSum": 500.00,
-    "borrowedSum": 600.00,
-    "loans": [
-        {
-            "id":12,
-            "to_user":3,
-            "from_user":54321,
-            "amount_cents":12345,
-            "category_id":1,
-            "payments":[],
-            "posted_date":"yyyy-mm-dd hh-mm-ss",
-            "accepted_date":"yyyy-mm-dd hh-mm-ss",
-            "resolved_date":"yyyy-mm-dd hh-mm-ss"
-        },
-        {
-            "id":13,
-            "to_user":12345,
-            "from_user":3,
-            "amount_cents":12345,
-            "category_id":1,
-            "payments":[],
-            "posted_date":"yyyy-mm-dd hh-mm-ss",
-            "accepted_date":"yyyy-mm-dd hh-mm-ss",
-            "resolved_date":"yyyy-mm-dd hh-mm-ss"
-        }
-    ]
+    "isError":false,
+    "data":{
+        "id": 3,
+        "name": "John Smith",
+        "email": "john@smith.com",
+        "created_at":"yyyy-mm-dd hh-mm-ss",
+        "updated_at":"yyyy-mm-dd hh-mm-ss"
+    }
+    "message": null,
+    "type": null
 }
 ```
 - **Case:** Not authenticated
@@ -53,7 +33,7 @@ HTTP/1.1 401 Unauthorized
 ```
 ```json
 {
-    "error":true,
+    "isError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
     "data": {},
@@ -65,7 +45,7 @@ HTTP/1.1 404 Not Found
 ```
 ```json
 {
-    "error":true,
+    "isError":true,
     "type":"UserNotFound",
     "details":"User not found",
     "data": {},
@@ -93,7 +73,7 @@ HTTP/1.1 200 OK
 ```
 ```json
 {
-    "error":false,
+    "isError":false,
     "details":"User updated",
     "data": {},
 }
@@ -104,7 +84,7 @@ HTTP/1.1 400 Bad Request
 ```
 ```json
 {
-    "error":true,
+    "irError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
     "data": {},
@@ -116,7 +96,7 @@ HTTP/1.1 404 Not Found
 ```
 ```json
 {
-    "error":true,
+    "idError":true,
     "type":"UserNotFound",
     "details":"User not found",
     "data": {},
@@ -142,7 +122,7 @@ HTTP/1.1 201 Created
 ```
 ```json
 {
-    "error":false,
+    "isError":false,
     "details":"User created",
     "data":
     {
@@ -162,7 +142,7 @@ HTTP/1.1 400 Bad Request
 ```
 ```json
 {
-    "error":true,
+    "irError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
     "data": {},
@@ -174,7 +154,7 @@ HTTP/1.1 409 Conflict
 ```
 ```json
 {
-    "error":true,
+    "isError":true,
     "type":"DuplicateEmail",
     "details":"Email in use",
     "data": {},
@@ -229,7 +209,7 @@ HTTP/1.1 401 Unauthorized
 ```
 ```json
 {
-    "error":true,
+    "isError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
     "data": {},
@@ -241,7 +221,7 @@ HTTP/1.1 404 Not Found
 ```
 ```json
 {
-    "error":true,
+    "isError":true,
     "type":"UserNotFound",
     "details":"User not found",
     "data": {},
@@ -275,7 +255,7 @@ HTTP/1.1 401 Unauthorized
 ```
 ```json
 {
-    "error":true,
+    "isError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
     "data": {},
@@ -288,7 +268,7 @@ HTTP/1.1 404 Not Found
 ```
 ```json
 {
-    "error":true,
+    "isError":true,
     "type":"UserNotFound",
     "details":"User not found",
     "data": {},
@@ -308,7 +288,7 @@ HTTP/1.1 200 OK
 ```
 ```json
 {
-    "error":false,
+    "isError":false,
     "details":"User settings changed",
     "data":
     {
@@ -325,7 +305,7 @@ HTTP/1.1 401 Unauthorized
 ```
 ```json
 {
-    "error":true,
+    "isError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
     "data": {},
@@ -337,7 +317,7 @@ HTTP/1.1 404 Not Found
 ```
 ```json
 {
-    "error":true,
+    "isError":true,
     "type":"UserNotFound",
     "details":"User not found",
     "data": {},
