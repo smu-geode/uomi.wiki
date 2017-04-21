@@ -177,3 +177,53 @@ HTTP/1.1 404 Not Found
     "data": {}
 }
 ```
+
+## Payments Collection
+
+### `GET /api/loans/{loan_id}/payments/`
+Retrieves all payments on a particular loan
+
+**Parameters:** 
+- loan_id
+
+**Response:**
+- **Case:** Good Input - Payments retrieved
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "isError":false,
+    "details":"Payments on loans",
+    "data": 
+    {
+        "payments":
+        [
+            {
+                "id":1,
+                "loan_id":12,
+                "amount_cents":1000,
+                "posted_date":"yyyy-mm-dd hh-mm-ss",
+            },
+            {
+                "id":2,
+                "loan_id":12,
+                "amount_cents":1525,
+                "posted_date":"yyyy-mm-dd hh-mm-ss",
+            },
+            {
+                "id":3,
+                "loan_id":12,
+                "amount_cents":3527,
+                "posted_date":"yyyy-mm-dd hh-mm-ss",
+            },
+            {
+                "id":4,
+                "loan_id":12,
+                "amount_cents":2284,
+                "posted_date":"yyyy-mm-dd hh-mm-ss",
+            }
+        ]
+    }
+ }
+```
