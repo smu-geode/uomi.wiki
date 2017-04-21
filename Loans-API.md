@@ -150,6 +150,7 @@ HTTP/1.1 404 Not Found
 {
     "from_user":54321
 }
+```
 
 **Response:**
 - **Case:** Good Input - Loan deleted
