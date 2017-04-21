@@ -52,7 +52,7 @@ Retrieve a loan with a particular id
 **Parameters:** 
 - loan_id
 
-**Response:***
+**Response:**
 - **Case:** Good Input - Loan returned
 ```
 HTTP/1.1 200 OK
