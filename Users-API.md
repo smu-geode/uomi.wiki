@@ -48,7 +48,7 @@ HTTP/1.1 404 Not Found
     "isError":true,
     "type":"UserNotFound",
     "details":"User not found",
-    "data": {},
+    "data": {}
 }
 ```
 
@@ -75,7 +75,7 @@ HTTP/1.1 200 OK
 {
     "isError":false,
     "details":"User updated",
-    "data": {},
+    "data": {}
 }
 ```
 - **Case:** Unauthorized Access
@@ -87,7 +87,7 @@ HTTP/1.1 400 Bad Request
     "irError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
-    "data": {},
+    "data": {}
 }
 ```
 - **Case:** User not found
@@ -99,7 +99,7 @@ HTTP/1.1 404 Not Found
     "idError":true,
     "type":"UserNotFound",
     "details":"User not found",
-    "data": {},
+    "data": {}
 }
 ```
 
@@ -145,7 +145,7 @@ HTTP/1.1 400 Bad Request
     "irError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
-    "data": {},
+    "data": {}
 }
 ```
 - **Case:** Duplicate user
@@ -157,7 +157,7 @@ HTTP/1.1 409 Conflict
     "isError":true,
     "type":"DuplicateEmail",
     "details":"Email in use",
-    "data": {},
+    "data": {}
 }
 ```
 
@@ -212,7 +212,7 @@ HTTP/1.1 401 Unauthorized
     "isError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
-    "data": {},
+    "data": {}
 }
 ```
 - **Case:** User not Found
@@ -224,7 +224,7 @@ HTTP/1.1 404 Not Found
     "isError":true,
     "type":"UserNotFound",
     "details":"User not found",
-    "data": {},
+    "data": {}
 }
 ```
 
@@ -258,7 +258,7 @@ HTTP/1.1 401 Unauthorized
     "isError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
-    "data": {},
+    "data": {}
 }
 ```
 **Response:**
@@ -271,7 +271,7 @@ HTTP/1.1 404 Not Found
     "isError":true,
     "type":"UserNotFound",
     "details":"User not found",
-    "data": {},
+    "data": {}
 }
 ```
 
@@ -308,7 +308,7 @@ HTTP/1.1 401 Unauthorized
     "isError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
-    "data": {},
+    "data": {}
 }
 ```
 - **Case:** User not found 
@@ -320,6 +320,6 @@ HTTP/1.1 404 Not Found
     "isError":true,
     "type":"UserNotFound",
     "details":"User not found",
-    "data": {},
+    "data": {}
 }
 ```
