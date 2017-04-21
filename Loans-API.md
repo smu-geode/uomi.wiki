@@ -187,7 +187,7 @@ Retrieves all payments on a particular loan
 - loan_id
 
 **Response:**
-- **Case:** Good Input - Payments retrieved
+- **Case:** Good Input - Payments returned
 ```
 HTTP/1.1 200 OK
 ```
@@ -227,3 +227,99 @@ HTTP/1.1 200 OK
     }
  }
 ```
+
+- **Case:** Loan not found
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "isError":true,
+    "type":"LoanNotFound",
+    "details":"Loan not found",
+    "data": {},
+}
+```
+### `POST /api/loans/{loan_id}/payments/`
+Add a payments to a particular loan
+
+**Parameters:** 
+- loan_id
+
+**Request:**
+- `Content-Type: application/json`
+```json
+{
+    "amount_cents":1575,
+}
+```
+
+**Response:**
+- **Case:** Good Input - Payment created
+```
+HTTP/1.1 201 Created
+```
+```json
+{
+    "isError":false,
+    "details":"Payment created",
+    "data":
+    {
+        "id":4,
+        "loan_id":12,
+        "amount_cents":2284,
+        "posted_date":"yyyy-mm-dd hh-mm-ss",
+    }
+}
+```
+
+- **Case:** Loan not found
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "isError":true,
+    "type":"LoanNotFound",
+    "details":"Loan not found",
+    "data": {}
+}
+```
+
+### `GET /loan/{loan_id}/payments/{payment_id}/`
+Retrieve a specific payment from a particular loan
+
+**Parameters:** 
+- loan_id
+- payment_id
+
+**Response:**
+- **Case:** Good Input - Payment returned
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "isError":false,
+    "details":"Payment data",
+    "data":
+    {
+        "id":2,
+        "loan_id":12,
+        "amount_cents":1525,
+        "posted_date":"yyyy-mm-dd hh-mm-ss",
+    }
+}
+```
+
+- **Case:** Payment not found
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "isError":false,
+    "type":"PaymentNotFound"
+    "details":"Payment data is not found",
+    "data":{}
+}
