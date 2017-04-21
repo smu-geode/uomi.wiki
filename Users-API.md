@@ -22,7 +22,7 @@ HTTP/1.1 200 OK
         "email": "john@smith.com",
         "created_at":"yyyy-mm-dd hh-mm-ss",
         "updated_at":"yyyy-mm-dd hh-mm-ss"
-    }
+    },
     "message": null,
     "type": null
 }
@@ -36,7 +36,7 @@ HTTP/1.1 401 Unauthorized
     "isError":true,
     "type":"UnautorizedAccess",
     "details":"You do not have autorization to access this user.",
-    "data": {},
+    "data": {}
 }
 ```
 - **Case:** User does not exist
@@ -60,7 +60,7 @@ Updates the user with user_id with new password.
 
 ```json
 {
-    "email":"test@test.com"
+    "email":"test@test.com",
     "oldPassword": "secure-password",
     "newPassword": "way-b3tt3r-p@ssw0rd-kingpin"
 }
