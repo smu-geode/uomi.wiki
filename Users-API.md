@@ -60,7 +60,7 @@ Updates the user with user_id with new password.
 
 ```json
 {
-    "userId": 5,
+    "email":"test@test.com"
     "oldPassword": "secure-password",
     "newPassword": "way-b3tt3r-p@ssw0rd-kingpin"
 }
