@@ -2,7 +2,7 @@
 
 ## Users Group
 
-### `GET /api/users/{user_id}`
+### `GET /api/users/{user_id}/`
 Returns a JSON object containing information for the user requested.
 
 **Parameters:**
@@ -72,7 +72,7 @@ HTTP/1.1 404 Not Found
 }
 ```
 
-### `PUT /api/users/{user_id}`
+### `PUT /api/users/{user_id}/`
 Updates the user with user_id with new password.
 
 **Request:**
@@ -123,7 +123,7 @@ HTTP/1.1 404 Not Found
 }
 ```
 
-### `POST /api/users`
+### `POST /api/users/`
 Create a user on the backend
 
 **Request:**
@@ -183,7 +183,7 @@ HTTP/1.1 409 Conflict
 
 ## Loans for a User
 
-### `GET /api/users/{user_id}/loans`
+### `GET /api/users/{user_id}/loans/`
 Get all loans for a specific user
 **Parameters:** 
 - user_id
@@ -249,7 +249,7 @@ HTTP/1.1 404 Not Found
 ```
 
 ## Settings for a User
-### `/api/users/{user_id}/settings`
+### `/api/users/{user_id}/settings/`
 Returns settings for a specific user
 
 **Parameters:**
@@ -295,7 +295,7 @@ HTTP/1.1 404 Not Found
 }
 ```
 
-### `PUT /api/users/{user_id}/settings`
+### `PUT /api/users/{user_id}/settings/`
 Updates settings for a specific user
 
 **Request:**
