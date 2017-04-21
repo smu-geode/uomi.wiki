@@ -86,3 +86,73 @@ HTTP/1.1 404 Not Found
     "details": "Loan not found",
     "data": {}
 }
+```
+
+### `PUT /api/loans/{loan_id}/`
+
+**Parameters:** 
+- loan_id
+
+**Request:**
+- `Content-Type: application/json`
+```json
+{
+    "from_user":54321,
+    "amount_cents":10000,
+    "category_id":2
+}
+```
+
+**Response:**
+- **Case:** Good Input - Loan updated
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "isError": false,
+    "details":"Loan is found",
+    "data": 
+    {
+        "id":12,
+        "to_user":12345,
+        "from_user":54321,
+        "amount_cents":10000,
+        "category_id":2,
+        "payments":[],
+        "posted_date":"yyyy-mm-dd hh-mm-ss",
+        "accepted_date":"yyyy-mm-dd hh-mm-ss",
+        "resolved_date":"yyyy-mm-dd hh-mm-ss"
+    }
+}
+```
+- **Case:** Loan not found
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "isError":true,
+    "type":"LoanNotFound",
+    "details":"Loan is not found",
+    "data": {}
+}
+```
+
+### `DELETE /api/loans/{loan_id}/`
+
+**Parameters:** 
+- loan_id
+
+**Request:**
+- `Content-Type: application/json`
+```json
+{
+    "from_user":54321
+}
+
+**Response:**
+- **Case:** Good Input - Loan deleted
+```
+HTTP/1.1 200 OK
+```
