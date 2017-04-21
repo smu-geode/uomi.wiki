@@ -156,3 +156,23 @@ HTTP/1.1 404 Not Found
 ```
 HTTP/1.1 200 OK
 ```
+```json
+{
+    "isError": false,
+    "details":"Loan is deleted",
+    "data": {}
+}
+```
+
+- **Case:** Loan not found
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "isError":true,
+    "type":"LoanNotFound",
+    "details":"Loan is not found",
+    "data": {}
+}
+```
