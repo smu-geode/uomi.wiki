@@ -2,7 +2,7 @@
 
 ## Payments Collection
 
-### `POST /api/loans/{loan_id}/payments`
+### `POST /api/loans/{loan_id}/payments/`
 Create a new payment on a loan
 
 **Parameters:** 
@@ -77,7 +77,7 @@ HTTP/1.1 404 Not Found
 }
 ```
 
-### `GET /loan/{loan_id}/payments/{payment_id}`
+### `GET /loan/{loan_id}/payments/{payment_id}/`
 Create a new payment on a loan
 
 **Parameters:** 
@@ -113,7 +113,7 @@ HTTP/1.1 404 Not Found
 ```json
 {
             "error":false,
-            "type":"PaymentNotFound"
+            "type":"PaymentNotFound",
             "details":"Payment data is not found",
             "data":{}
 }
