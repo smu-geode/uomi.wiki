@@ -37,3 +37,42 @@ HTTP/1.1 201 OK
     }
 }
 ```
+
+- **Case:** Payment amount exceeds loan balance
+```
+HTTP/1.1 406 Not Acceptable
+```
+```json
+{
+    "isError":true,
+    "type":"LoanNotFound",
+    "details":"Loan not found",
+    "data": {}
+}
+```
+
+- **Case:** Loan not found
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "isError":true,
+    "type":"Overdraw",
+    "details":"Withdrawal amount exceeds balance on loan",
+    "data": {}
+}
+```
+
+- **Case:** Loan not found
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "error":true,
+    "type":"LoanNotFound",
+    "details":"Loan not found",
+    "data": {}
+}
+```
