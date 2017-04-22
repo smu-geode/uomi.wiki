@@ -46,7 +46,7 @@ HTTP/1.1 404 Not Found
 ```json
 {
     "isError":true,
-    "data": {}
+    "data": {},
     "message": "Please make sure user is valid",
     "type": "InvalidUser"
 }
@@ -192,14 +192,14 @@ HTTP/1.1 200 OK
           "from": {
             "id": 2,
             "email": "blah2@blah.com",
-            "name": My,
+            "name": "My",
             "created_at": "yyyy-mm-dd hh-mm-ss",
             "updated_at": "yyyy-mm-dd hh-mm-ss"
           },
           "to": {
             "id": 1,
             "email": "blah@blah.com",
-            "name": Name Is. Jeff,
+            "name": "Name Is. Jeff",
             "created_at": "yyyy-mm-dd hh-mm-ss",
             "updated_at": "yyyy-mm-dd hh-mm-ss"
           },
