@@ -297,6 +297,19 @@ HTTP/1.1 201 Created
 }
 ```
 
+- **Case:** 
+```
+HTTP/1.1 406 Not Acceptable
+```
+```json
+{
+    "isError":true,
+    "type":"LoanNotFound",
+    "details":"Loan not found",
+    "data": {}
+}
+```
+
 - **Case:** Loan not found
 ```
 HTTP/1.1 404 Not Found
