@@ -154,7 +154,7 @@ HTTP/1.1 409 Conflict
     "isError": true,
     "data": {
       "errors": [
-        "The email blah2@blah.com is already in use."
+        "The email newuser@email.com is already in use."
       ]
     },
     "message": "There was an error in registering the user.",
@@ -176,35 +176,49 @@ HTTP/1.1 200 OK
 ```
 ```json
 {
-    "lentSum": 50000,
-    "borrowedSum": 60000,
-    "loans": [
+    "isError": false,
+    "data": {
+      "from_me": [],
+      "to_me": [
         {
-            "id":12,
-            "to_user":3,
-            "from_user":12345,
-            "amount_cents":12345,
-            "category_id":1,
-            "payments":[],
-            "posted_date":"yyyy-mm-dd hh-mm-ss",
-            "accepted_date":"yyyy-mm-dd hh-mm-ss",
-            "resolved_date":"yyyy-mm-dd hh-mm-ss"
-        },
-        {
-             "id":13,
-             "to_user":12345,
-             "from_user":3,
-             "amount_cents":12345,
-             "category_id":1,
-             "payments":[],
-             "posted_date":"yyyy-mm-dd hh-mm-ss",
-             "accepted_date":"yyyy-mm-dd hh-mm-ss",
-             "resolved_date":"yyyy-mm-dd hh-mm-ss"
+          "id": 1,
+          "confirmed": true,
+          "details": "blah",
+          "amount_cents": 1234,
+          "created_at": "yyyy-mm-dd hh-mm-ss",
+          "updated_at": "yyyy-mm-dd hh-mm-ss",
+          "confirmed_at": "yyyy-mm-dd hh-mm-ss",
+          "completed_at": "yyyy-mm-dd hh-mm-ss",
+          "from": {
+            "id": 2,
+            "email": "blah2@blah.com",
+            "name": My,
+            "created_at": "yyyy-mm-dd hh-mm-ss",
+            "updated_at": "yyyy-mm-dd hh-mm-ss"
+          },
+          "to": {
+            "id": 1,
+            "email": "blah@blah.com",
+            "name": Name Is. Jeff,
+            "created_at": "yyyy-mm-dd hh-mm-ss",
+            "updated_at": "yyyy-mm-dd hh-mm-ss"
+          },
+          "category": {
+            "id": 0,
+            "name": "Food",
+            "identifier": "food",
+            "icon": "food.png",
+            "created_at": "yyyy-mm-dd hh-mm-ss",
+            "updated_at": "yyyy-mm-dd hh-mm-ss"
+          }
         }
-    ]
+      ]
+    },
+    "message": null,
+    "type": null
 }
 ```
-- **Case:** Not authenticated
+~~- **Case:** Not authenticated~~ Not implemented
 ```
 HTTP/1.1 401 Unauthorized
 ```
@@ -222,10 +236,10 @@ HTTP/1.1 404 Not Found
 ```
 ```json
 {
-    "isError":true,
-    "type":"UserNotFound",
-    "details":"User not found",
-    "data": {}
+    "isError": true,
+    "data": {},
+    "message": "Please make sure user is valid",
+    "type": "InvalidUser"
 }
 ```
 
@@ -243,14 +257,20 @@ HTTP/1.1 200 OK
 ```
 ```json
 {
-    "allNotifications": true,
-    "borrowingRequests": true,
-    "payBackReminders": true,
-    "viewEmail": true
+    "isError": false,
+    "data": {
+        "id": 1,
+        "allow_notifications": "0",
+        "borrow_requests": "0",
+        "payback_reminders": "0",
+        "view_email": "0"
+    },
+    "message": "Got settings.",
+    "type": null
 }
 ```
 **Response:**
-- **Case:** Not authenticated
+~~- **Case:** Not authenticated~~ Not implemented
 ```
 HTTP/1.1 401 Unauthorized
 ```
@@ -265,7 +285,7 @@ HTTP/1.1 401 Unauthorized
 **Response:**
 - **Case:** User does not exist
 ```
-HTTP/1.1 404 Not Found
+~~HTTP/1.1 404 Not Found~~ Returns successful even if user exists.
 ```
 ```json
 {
