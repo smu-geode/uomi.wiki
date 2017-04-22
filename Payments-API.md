@@ -20,7 +20,7 @@ Create a new payment on a loan
 **Response:**
 - **Case:** Good Input - Payment created
 ```
-HTTP/1.1 201 OK
+HTTP/1.1 201 Created
 ```
 ```json
 {
@@ -74,5 +74,47 @@ HTTP/1.1 404 Not Found
     "type":"LoanNotFound",
     "details":"Loan not found",
     "data": {}
+}
+```
+
+### `GET /loan/{loan_id}/payments/{payment_id}`
+Create a new payment on a loan
+
+**Parameters:** 
+- loan_id
+- payment_id
+
+**Response:**
+- **Case:** Good Input - Payment retrieved
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "isError":false,
+    "details":"Payment data",
+    "data":
+    {
+        "id":2,
+        "to_user":1,
+        "from_user":2,
+        "loan_id":12,
+        "amount_cents":1525,
+        "posted_date":"yyyy-mm-dd hh-mm-ss",
+    }
+}
+```
+
+**Response:**
+- **Case:** Payment not found
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+            "error":false,
+            "type":"PaymentNotFound"
+            "details":"Payment data is not found",
+            "data":{}
 }
 ```
