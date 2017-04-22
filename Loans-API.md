@@ -371,6 +371,8 @@ Delete a specific payment from a particular loan
 - loan_id
 - payment_id
 
+**Response:**
+
 - **Case:** Good input - Payment deleted
 ```
 HTTP/1.1 200 OK
