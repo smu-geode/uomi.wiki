@@ -288,6 +288,8 @@ HTTP/1.1 201 Created
     "data":
     {
         "id":4,
+        "to_user":1,
+        "from_user":2,
         "loan_id":12,
         "amount_cents":2284,
         "posted_date":"yyyy-mm-dd hh-mm-ss",
@@ -327,6 +329,8 @@ HTTP/1.1 200 OK
     "data":
     {
         "id":2,
+        "to_user":1,
+        "from_user":2,
         "loan_id":12,
         "amount_cents":1525,
         "posted_date":"yyyy-mm-dd hh-mm-ss",
@@ -342,6 +346,39 @@ HTTP/1.1 404 Not Found
 {
     "isError":false,
     "type":"PaymentNotFound",
-    "details":"Payment data is not found",
+    "details":"Payment data not found",
     "data":{}
 }
+```
+
+### `DELETE /loan/{loan_id}/payments/{payment_id}/`
+Delete a specific payment from a particular loan
+
+**Parameters:** 
+- loan_id
+- payment_id
+
+- **Case:** Good input - Payment deleted
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "isError":false,
+    "details":"Payment deleted",
+    "data": {}
+}
+```
+
+- **Case:** Payment not found
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "isError":false,
+    "type":"PaymentNotFound",
+    "details":"Payment data not found",
+    "data":{}
+}
+```
