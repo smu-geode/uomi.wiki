@@ -60,19 +60,40 @@ HTTP/1.1 200 OK
 ```json
 {
     "isError": false,
-    "details":"loan found",
-    "data": 
-    {
-        "id":12,
-        "to_user":12345,
-        "from_user":54321,
-        "amount_cents":12345,
-        "category_id":1,
-        "payments":[],
-        "posted_date":"yyyy-mm-dd hh-mm-ss",
-        "accepted_date":"yyyy-mm-dd hh-mm-ss",
-        "resolved_date":"yyyy-mm-dd hh-mm-ss"
-    }
+    "data": {
+        "id": 1,
+        "confirmed": true,
+        "details": "blah",
+        "amount_cents": 1234,
+        "created_at": "yyyy-mm-dd hh-mm-ss",
+        "updated_at": "yyyy-mm-dd hh-mm-ss",
+        "confirmed_at": "yyyy-mm-dd hh-mm-ss",
+        "completed_at": "yyyy-mm-dd hh-mm-ss",
+        "from": {
+            "id": 2,
+            "email": "blah2@blah.com",
+            "name": "My",
+            "created_at": "yyyy-mm-dd hh-mm-ss",
+            "updated_at": "yyyy-mm-dd hh-mm-ss"
+        },
+        "to": {
+            "id": 1,
+            "email": "blah@blah.com",
+            "name": "Name Is. Jeff",
+            "created_at": "yyyy-mm-dd hh-mm-ss",
+            "updated_at": "yyyy-mm-dd hh-mm-ss"
+        },
+        "category": {
+            "id": 1,
+            "name": "Food",
+            "identifier": "food",
+            "icon": "food.png",
+            "created_at": "yyyy-mm-dd hh-mm-ss",
+            "updated_at": "yyyy-mm-dd hh-mm-ss"
+        }
+    },
+    "message": "Loan found",
+    "type": null
 }
 ```
 - **Case:** Loan not found
@@ -82,9 +103,9 @@ HTTP/1.1 404 Not Found
 ```json
 {
     "isError": true,
-    "type": "LoanNotFound",
-    "details": "Loan not found",
-    "data": {}
+    "data": {},
+    "message": "Loan with id: is not found",
+    "type": "ResourceNotFound"
 }
 ```
 
