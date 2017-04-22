@@ -73,9 +73,16 @@ HTTP/1.1 200 OK
 ```
 ```json
 {
-    "isError":false,
-    "details":"User updated",
-    "data": {}
+    "isError": false,
+    "data": {
+        "id": 1,
+        "email": "test@test.com",
+        "name": null,
+        "created_at": "yyyy-mm-dd hh-mm-ss"",
+        "updated_at": "yyyy-mm-dd hh-mm-ss""
+    },
+    "message": "User updated",
+    "type": null
 }
 ```
 - **Case:** Unauthorized Access
