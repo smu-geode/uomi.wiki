@@ -357,7 +357,7 @@ HTTP/1.1 404 Not Found
 ```
 ```json
 {
-    "isError":false,
+    "isError":true,
     "type":"PaymentNotFound",
     "details":"Payment data not found",
     "data":{}
@@ -389,7 +389,7 @@ HTTP/1.1 404 Not Found
 ```
 ```json
 {
-    "isError":false,
+    "isError":true,
     "type":"PaymentNotFound",
     "details":"Payment data not found",
     "data":{}
