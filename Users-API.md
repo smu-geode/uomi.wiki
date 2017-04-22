@@ -34,8 +34,8 @@ HTTP/1.1 401 Unauthorized
 ```json
 {
     "isError":true,
-    "type":"UnautorizedAccess",
-    "details":"You do not have autorization to access this user.",
+    "type":"UnauthorizedAccess",
+    "details":"You do not have authorization to access this user.",
     "data": {}
 }
 ```
@@ -85,8 +85,8 @@ HTTP/1.1 400 Bad Request
 ```json
 {
     "irError":true,
-    "type":"UnautorizedAccess",
-    "details":"You do not have autorization to access this user.",
+    "type":"UnauthorizedAccess",
+    "details":"You do not have authorization to access this user.",
     "data": {}
 }
 ```
@@ -140,8 +140,8 @@ HTTP/1.1 400 Bad Request
 ```json
 {
     "irError":true,
-    "type":"UnautorizedAccess",
-    "details":"You do not have autorization to access this user.",
+    "type":"UnauthorizedAccess",
+    "details":"You do not have authorization to access this user.",
     "data": {}
 }
 ```
@@ -225,8 +225,8 @@ HTTP/1.1 401 Unauthorized
 ```json
 {
     "isError":true,
-    "type":"UnautorizedAccess",
-    "details":"You do not have autorization to access this user.",
+    "type":"UnauthorizedAccess",
+    "details":"You do not have authorization to access this user.",
     "data": {}
 }
 ```
@@ -277,8 +277,8 @@ HTTP/1.1 401 Unauthorized
 ```json
 {
     "isError":true,
-    "type":"UnautorizedAccess",
-    "details":"You do not have autorization to access this user.",
+    "type":"UnauthorizedAccess",
+    "details":"You do not have authorization to access this user.",
     "data": {}
 }
 ```
@@ -327,8 +327,8 @@ HTTP/1.1 401 Unauthorized
 ```json
 {
     "isError":true,
-    "type":"UnautorizedAccess",
-    "details":"You do not have autorization to access this user.",
+    "type":"UnauthorizedAccess",
+    "details":"You do not have authorization to access this user.",
     "data": {}
 }
 ```
