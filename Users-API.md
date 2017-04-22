@@ -28,7 +28,7 @@ HTTP/1.1 200 OK
 }
 ```
 ~~- **Case:** Not authenticated~~ Not implemented.
-~~```
+```
 HTTP/1.1 401 Unauthorized
 ```
 ```json
@@ -122,21 +122,18 @@ HTTP/1.1 201 Created
 ```
 ```json
 {
-    "isError":false,
-    "details":"User created",
-    "data":
-    {
-        "userId": 3,
-        "userName": "John Smith",
-        "userEmail": "john@smith.com",
-        "created":"yyyy-mm-dd hh-mm-ss",
-        "lentSum": 0,
-        "borrowedSum": 0,
-        "session":"1aca8c9b34cb0c934d91c8e3e51bfb9f3d8450d1c9c83b4f"
-    }
+    "isError": false,
+    "data": {
+        "email": "newuser@email.com",
+        "updated_at": "2017-04-22 00:03:57",
+        "created_at": "2017-04-22 00:03:57",
+        "id": 2
+    },
+    "message": "User successfully created.",
+    "type": null
 }
 ```
-- **Case:** Unauthorized Access
+~~- **Case:**~~ ~~Unauthorized Access~~ Not implemented
 ```
 HTTP/1.1 400 Bad Request
 ```
@@ -154,10 +151,14 @@ HTTP/1.1 409 Conflict
 ```
 ```json
 {
-    "isError":true,
-    "type":"DuplicateEmail",
-    "details":"Email in use",
-    "data": {}
+    "isError": true,
+    "data": {
+      "errors": [
+        "The email blah2@blah.com is already in use."
+      ]
+    },
+    "message": "There was an error in registering the user.",
+    "type": "BadUserRegistration"
 }
 ```
 
