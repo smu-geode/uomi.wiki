@@ -304,8 +304,8 @@ HTTP/1.1 406 Not Acceptable
 ```json
 {
     "isError":true,
-    "type":"LoanNotFound",
-    "details":"Loan not found",
+    "type":"Overdraw",
+    "details":"Withdrawal amount exceeds balance on loan",
     "data": {}
 }
 ```
