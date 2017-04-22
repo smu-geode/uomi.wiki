@@ -27,8 +27,8 @@ HTTP/1.1 200 OK
     "type": null
 }
 ```
-- **Case:** Not authenticated
-```
+~~- **Case:** Not authenticated~~ Not implemented.
+~~```
 HTTP/1.1 401 Unauthorized
 ```
 ```json
@@ -46,9 +46,9 @@ HTTP/1.1 404 Not Found
 ```json
 {
     "isError":true,
-    "type":"UserNotFound",
-    "details":"User not found",
     "data": {}
+    "message": "Please make sure user is valid",
+    "type": "InvalidUser"
 }
 ```
 
