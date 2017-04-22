@@ -181,8 +181,9 @@ HTTP/1.1 200 OK
 ```json
 {
     "isError": false,
-    "details":"Loan is deleted",
-    "data": {}
+    "data": {},
+    "message": "Loan deleted",
+    "type": null
 }
 ```
 
@@ -192,10 +193,10 @@ HTTP/1.1 404 Not Found
 ```
 ```json
 {
-    "isError":true,
-    "type":"LoanNotFound",
-    "details":"Loan is not found",
-    "data": {}
+    "isError": true,
+    "data": {},
+    "message": "Loan with id: is not found",
+    "type": "ResourceNotFound"
 }
 ```
 
