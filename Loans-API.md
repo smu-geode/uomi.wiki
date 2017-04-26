@@ -13,7 +13,7 @@ Create a new loan between two users
     "to_user":12345,
     "from_user":54321,
     "amount_cents":12345,
-    "category":"Food"
+    "category_id":"1"
 }
 ```
 **Response:**
