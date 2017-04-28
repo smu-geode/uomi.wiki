@@ -397,3 +397,61 @@ HTTP/1.1 404 Not Found
     "data":{}
 }
 ```
+
+### `GET /api/loans/categories/`
+Retrieve all categories
+
+**Response:**
+- **Case:** Good Input - Loan returned
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "isError": false,
+    "data": [
+        {
+            "id": 1,
+            "name": "Food",
+            "identifier": "category-food",
+            "icon": "fa-cutlery",
+            "created_at": "2000-01-01 00:00:00",
+            "updated_at": "2000-01-01 00:00:00"
+        },
+        {
+            "id": 2,
+            "name": "Bills",
+            "identifier": "category-bills",
+            "icon": "fa-envelope",
+            "created_at": "2000-01-01 00:00:00",
+            "updated_at": "2000-01-01 00:00:00"
+        },
+        {
+            "id": 3,
+            "name": "Entertainment",
+            "identifier": "category-entertainment",
+            "icon": "fa-ticket",
+            "created_at": "2000-01-01 00:00:00",
+            "updated_at": "2000-01-01 00:00:00"
+        },
+        {
+            "id": 4,
+            "name": "Other",
+            "identifier": "category-other",
+            "icon": "fa-tag",
+            "created_at": "2000-01-01 00:00:00",
+            "updated_at": "2000-01-01 00:00:00"
+        },
+        {
+            "id": 5,
+            "name": "Transport",
+            "identifier": "category-transport",
+            "icon": "fa-rocket",
+            "created_at": "2000-01-01 00:00:00",
+            "updated_at": "2000-01-01 00:00:00"
+        }
+    ],
+    "message": null,
+    "type": null
+}
+```
